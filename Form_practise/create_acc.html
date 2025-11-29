@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Box</title>
+</head>
+<style>
+   
+body {
+    background-color: #3f606e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* --- Form Container--- */
+.form-container {
+    background-color: rgb(255, 254, 254);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 1 0 0 20px rgba(0, 0, 0, 0.2);
+    width: 600px; 
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    padding-bottom: 10px;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    margin-top:-20px -20px 0 -20px;
+    background-color: rgba(189, 189, 189, 0.373);
+   
+    flex-grow: 1;
+}
+
+/* --- Layout & Grouping --- */
+.form-row {
+    display: flex;
+    gap: 20px; 
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.half-width {
+    flex: 1; 
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* --- Input & Label Styling --- */
+label {
+    display: block;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* Text, Password, Email, Number, Select inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; 
+}
+/* Textarea styling */
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    resize: vertical; 
+    min-height: 80px;
+}
+
+/* --- Specific Group Layouts --- */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: normal;
+    color: #333;
+}
+
+/* Resetting label for inline radio/checkbox text */
+.radio-group label,
+.checkbox-group label {
+    display: inline;
+    font-weight: normal;
+}
+
+/* Income Slider */
+.income-slider-group {
+    position: relative;
+    padding-right: 40px; 
+}
+.income-range {
+    -webkit-appearance: none; /* Override default range input styles */
+    width: 100%;
+    height: 8px;
+    background: #ccc;
+    border-radius: 5px;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    margin-top: 10px;
+}
+
+.income-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #008080; 
+    cursor: pointer;
+}
+
+.range-value {
+    position: absolute;
+    top: 30px; 
+    right: 0;
+    font-weight: bold;
+    color: #008080;
+}
+
+/* --- File Input  --- */
+input[type="file"] {
+    border: none;
+    padding: 0;
+}
+
+/* --- Submit Button --- */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; 
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.create-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.create-btn:hover {
+    background-color: #45a049;
+}
+
+
+</style>
+<body>
+    <div class="form-container">
+    <form class="create-account-form">
+        <h2>Create Account</h2>
+
+        <div class="form-row">
+            <div class="form-group half-width">
+                <label for="firstName">First name *</label>
+                <input type="text" id="firstName" placeholder="enter your first name" required>
+            </div>
+            <div class="form-group half-width">
+                <label for="lastName">Last name *</label>
+                <input type="text" id="lastName" placeholder="enter your last name" required>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="enter your email" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group half-width">
+                <label for="password">Password *</label>
+                <input type="password" id="password" placeholder="enter your password" required>
+            </div>
+            <div class="form-group half-width">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" placeholder="enter your password again" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group half-width">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="gender" value="male">
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female">
+                    <label for="female">Female</label>
+                </div>
+            </div>
+            <div class="form-group half-width">
+                <label>Hobbies</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="music" name="hobby" value="music">
+                    <label for="music">Music</label>
+                    <input type="checkbox" id="sports" name="hobby" value="sports">
+                    <label for="sports">Sports</label>
+                    <input type="checkbox" id="travel" name="hobby" value="travel">
+                    <label for="travel">Travel</label>
+                    <input type="checkbox" id="movies" name="hobby" value="movies">
+                    <label for="movies">Movies</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group half-width">
+                <label for="sourceIncome">Source of Income</label>
+                <select id="sourceIncome">
+                    <option>Employed</option>
+                    <option>Student</option>
+                    <option>Self-Employed</option>
+                </select>
+            </div>
+            <div class="form-group half-width income-slider-group">
+                <label for="income">Income</label>
+                <input type="range" id="income" min="0" max="100" value="50" class="income-range">
+                <span class="range-value">20K</span>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group half-width">
+                <label for="profilePic">Upload Profile Picture</label>
+                <input type="file" id="profilePic">
+            </div>
+            <div class="form-group half-width">
+                <label for="age">Age</label>
+                <input type="number" id="age" value="18" min="0" max="100">
+            </div>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="bio">Bio</label>
+            <textarea id="bio"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="create-btn">Create</button>
+        </div>
+
+    </form>
+</div>
+</body>
+</html>
